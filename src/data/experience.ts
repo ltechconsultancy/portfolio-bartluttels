@@ -8,8 +8,8 @@ export const EXPERIENCE: Xp[] = [
     role: { nl: 'Principal AI Engineer', en: 'Principal AI Engineer' },
     when: { nl: 'dec 2026 · heden', en: 'Dec 2026 · present' },
     body: {
-      nl: 'Eindverantwoordelijk voor de technische AI-richting: architectuur, modelkeuze en roadmap van de AI-divisie. Leidt de bouw van het eigen AI-framework van ZeroPlex, AI-native met coding agents. Bewaakt kwaliteit, security en compliance (GDPR, EU AI Act).',
-      en: 'Responsible for the technical AI direction: architecture, model choice and roadmap of the AI division. Leads the build of ZeroPlex’s own AI framework, AI-native with coding agents. Guards quality, security and compliance (GDPR, EU AI Act).',
+      nl: 'Fulltime bij de AI-divisie van ZeroPlex.',
+      en: 'Full-time in the AI division of ZeroPlex.',
     },
     accent: true,
   },
