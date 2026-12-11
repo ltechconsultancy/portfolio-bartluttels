@@ -22,6 +22,21 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'eyveld',
+    name: "Camping 't Eyveld",
+    tagline: { nl: 'Cookieloze website en eigen boekingssysteem', en: 'Cookieless website and own booking system' },
+    body: {
+      nl: 'Website in NL, EN en DE zonder cookiebanner, snel en goed vindbaar in Google en in AI-zoekmachines, met een monitor die laat zien welke AI-bots langskomen. Daarnaast een eigen boekingssysteem: widget op de site, tarieven, kassa en bonprinter. Het familiebedrijf in Beesel.',
+      en: 'Website in Dutch, English and German without a cookie banner, fast and findable in Google and AI search engines, with a monitor that shows which AI bots visit. Plus an own booking system: widget on the site, rates, cash register and receipt printer. The family business in Beesel.',
+    },
+    role: { nl: 'Ontwerp, bouw en beheer', en: 'Design, build and operations' },
+    stack: { nl: 'Statische website, boekings-API, kassa met bonprinter, koppeling met het kanaalbeheer', en: 'Static website, booking API, cash register with receipt printer, channel manager integration' },
+    tags: [{ nl: 'Website', en: 'Website' }, { nl: 'Boekingssysteem', en: 'Booking system' }, { nl: 'SEO + GEO', en: 'SEO + GEO' }],
+    href: 'https://eyveld.nl',
+    hrefLabel: 'eyveld.nl',
+    visual: { kind: 'image', src: 'eyveld', widths: [720, 1440], alt: { nl: "Homepage van eyveld.nl", en: 'Homepage of eyveld.nl' }, title: 'eyveld.nl' },
+  },
+  {
     id: 'draaksteken',
     name: 'Stichting Draaksteken Beesel',
     tagline: { nl: 'PR, persberichten en motion design', en: 'PR, press releases and motion design' },
@@ -51,21 +66,6 @@ export const PROJECTS: Project[] = [
     hrefLabel: 'studio.bartluttels.nl',
     private: true,
     visual: { kind: 'tiles', title: 'studio · beeld · video · stem' },
-  },
-  {
-    id: 'eyveld',
-    name: "Camping 't Eyveld",
-    tagline: { nl: 'Cookieloze website en eigen boekingssysteem', en: 'Cookieless website and own booking system' },
-    body: {
-      nl: 'Website in NL, EN en DE zonder cookiebanner, snel en goed vindbaar in Google en in AI-zoekmachines, met een monitor die laat zien welke AI-bots langskomen. Daarnaast een eigen boekingssysteem: widget op de site, tarieven, kassa en bonprinter. Het familiebedrijf in Beesel.',
-      en: 'Website in Dutch, English and German without a cookie banner, fast and findable in Google and AI search engines, with a monitor that shows which AI bots visit. Plus an own booking system: widget on the site, rates, cash register and receipt printer. The family business in Beesel.',
-    },
-    role: { nl: 'Ontwerp, bouw en beheer', en: 'Design, build and operations' },
-    stack: { nl: 'Statische website, boekings-API, kassa met bonprinter, koppeling met het kanaalbeheer', en: 'Static website, booking API, cash register with receipt printer, channel manager integration' },
-    tags: [{ nl: 'Website', en: 'Website' }, { nl: 'Boekingssysteem', en: 'Booking system' }, { nl: 'SEO + GEO', en: 'SEO + GEO' }],
-    href: 'https://eyveld.nl',
-    hrefLabel: 'eyveld.nl',
-    visual: { kind: 'image', src: 'eyveld', widths: [720, 1440], alt: { nl: "Homepage van eyveld.nl", en: 'Homepage of eyveld.nl' }, title: 'eyveld.nl' },
   },
   {
     id: 'promptguard',
