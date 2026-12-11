@@ -4,6 +4,7 @@ type L = Record<Lang, string>
 export type Visual =
   | { kind: 'image'; src: string; widths: number[]; alt: L; title: string }
   | { kind: 'term' | 'layers' | 'rows' | 'tiles'; title: string }
+  | { kind: 'deck'; src: string; count: number; title: string }
 
 export interface Project {
   id: string
@@ -34,7 +35,7 @@ export const PROJECTS: Project[] = [
     tags: [{ nl: 'Website', en: 'Website' }, { nl: 'Boekingssysteem', en: 'Booking system' }, { nl: 'SEO + GEO', en: 'SEO + GEO' }],
     href: 'https://eyveld.nl',
     hrefLabel: 'eyveld.nl',
-    visual: { kind: 'image', src: 'eyveld', widths: [720, 1440], alt: { nl: "Homepage van eyveld.nl", en: 'Homepage of eyveld.nl' }, title: 'eyveld.nl' },
+    visual: { kind: 'deck', src: 'eyveld-deck', count: 11, title: 'eyveld · linkedin-carrousel' },
   },
   {
     id: 'draaksteken',
