@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useLang } from '../i18n/LanguageContext'
 import { PROJECTS, GALLERY, MORE, Project } from '../data/projects'
 import Reveal, { Stagger, Item } from './Reveal'
@@ -10,11 +10,44 @@ import { TermMock, LayersMock, RowsMock, TilesMock } from './Mocks'
 function Visual({ p }: { p: Project }) {
   const { lang } = useLang()
   const v = p.visual
+  if (v.kind === 'deck') return <Deck src={v.src} count={v.count} title={p.name} />
   if (v.kind === 'image') return <div className="window-body"><Picture src={v.src} widths={v.widths} alt={v.alt[lang]} /></div>
   if (v.kind === 'term') return <TermMock />
   if (v.kind === 'layers') return <LayersMock en={lang === 'en'} />
   if (v.kind === 'rows') return <RowsMock en={lang === 'en'} />
   return <TilesMock en={lang === 'en'} />
+}
+
+function Deck({ src, count, title }: { src: string; count: number; title: string }) {
+  const { t } = useLang()
+  const rm = useReducedMotion()
+  const track = useRef<HTMLDivElement>(null)
+  const [idx, setIdx] = useState(0)
+  const onScroll = () => { const el = track.current; if (el) setIdx(Math.round(el.scrollLeft / el.clientWidth)) }
+  const go = (to: number) => {
+    const el = track.current; if (!el) return
+    const i = Math.max(0, Math.min(count - 1, to))
+    el.scrollTo({ left: i * el.clientWidth, behavior: rm ? 'auto' : 'smooth' })
+  }
+  const n = (i: number) => String(i + 1).padStart(2, '0')
+  return (
+    <div className="deck" role="region" aria-roledescription="carousel" aria-label={title}>
+      <div className="deck-track" ref={track} onScroll={onScroll} tabIndex={0}
+        onKeyDown={e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) } }}>
+        {Array.from({ length: count }, (_, i) => (
+          <div className="deck-slide" key={i} aria-roledescription="slide" aria-label={`${i + 1} / ${count}`}>
+            <Picture src={`${src}-${n(i)}`} widths={[540, 1080]} alt={`${title}, slide ${i + 1} / ${count}`} sizes="(min-width: 960px) 460px, 92vw" width={1080} height={1351} />
+          </div>
+        ))}
+      </div>
+      <div className="deck-nav">
+        <button type="button" className="deck-btn" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label={t.work.prev}>←</button>
+        <div className="deck-bar" aria-hidden={true}><i style={{ width: `${((idx + 1) / count) * 100}%` }} /></div>
+        <span className="deck-num">{idx + 1} / {count}</span>
+        <button type="button" className="deck-btn" onClick={() => go(idx + 1)} disabled={idx === count - 1} aria-label={t.work.next}>→</button>
+      </div>
+    </div>
+  )
 }
 
 function Gallery() {
@@ -37,72 +70,44 @@ function Gallery() {
   )
 }
 
-function Slide({ p, i }: { p: Project; i: number }) {
+function Card({ p, i }: { p: Project; i: number }) {
   const { lang, t } = useLang()
-  return (
-    <article className="case" id={`werk-${p.id}`} aria-roledescription="slide" aria-label={`${i + 1} / ${PROJECTS.length}: ${p.name}`}>
-      <div className="case-visual">
-        <div className="window">
-          <div className="window-bar" aria-hidden={true}><i /><i /><i /><span>{p.visual.title}</span></div>
-          <Visual p={p} />
-        </div>
-        <span className="case-count">{String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}</span>
-        {p.private && <span className="sticker sticker-yellow case-private">{t.work.private}</span>}
-      </div>
-      <div className="case-copy">
-        <span className="row-wrap">{p.tags.map(tag => <span key={tag.nl} className="badge badge-accent">{tag[lang]}</span>)}</span>
-        <h3 className="h3">{p.name}</h3>
-        <p className="case-tagline">{p.tagline[lang]}</p>
-        <p className="case-body">{p.body[lang]}</p>
-        <div className="project-meta">
-          <div><b>{t.work.role}</b>{p.role[lang]}</div>
-        </div>
-        {p.href && <div className="case-cta"><a className="btn btn-sm btn-primary" href={p.href} target="_blank" rel="noopener">{t.work.open} · {p.hrefLabel}</a></div>}
-      </div>
-    </article>
-  )
-}
-
-function Cases() {
-  const { t } = useLang()
+  const [open, setOpen] = useState(false)
   const rm = useReducedMotion()
-  const track = useRef<HTMLDivElement>(null)
-  const [idx, setIdx] = useState(0)
-  const n = PROJECTS.length
-  const step = () => {
-    const el = track.current
-    const first = el?.querySelector<HTMLElement>('.case')
-    return first ? first.offsetWidth + parseFloat(getComputedStyle(el!).columnGap || '0') : 0
-  }
-  const onScroll = () => {
-    const el = track.current; if (!el) return
-    const s = step(); if (!s) return
-    const max = el.scrollWidth - el.clientWidth
-    setIdx(el.scrollLeft >= max - 4 ? n - 1 : Math.round(el.scrollLeft / s))
-  }
-  const go = (to: number) => {
-    const el = track.current; if (!el) return
-    const i = Math.max(0, Math.min(n - 1, to))
-    el.scrollTo({ left: i * step(), behavior: rm ? 'auto' : 'smooth' })
-  }
   return (
-    <div className="cases" role="region" aria-roledescription="carousel" aria-label={t.work.kicker}>
-      <div className="cases-track" ref={track} onScroll={onScroll} tabIndex={0}
-        onKeyDown={e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) } }}>
-        {PROJECTS.map((p, i) => <Slide key={p.id} p={p} i={i} />)}
-      </div>
-      <div className="cases-nav">
-        <button type="button" className="cases-btn" onClick={() => go(idx - 1)} disabled={idx === 0} aria-label={t.work.prev}>←</button>
-        <div className="cases-dots" role="tablist">
-          {PROJECTS.map((p, i) => (
-            <button key={p.id} type="button" role="tab" aria-selected={i === idx} aria-label={p.name} className={`cases-dot${i === idx ? ' on' : ''}`} onClick={() => go(i)} />
-          ))}
-        </div>
-        <span className="cases-num">{idx + 1} / {n}</span>
-        <button type="button" className="cases-btn" onClick={() => go(idx + 1)} disabled={idx === n - 1} aria-label={t.work.next}>→</button>
-      </div>
-      <p className="cases-hint">{t.work.swipe}</p>
-    </div>
+    <article className={`project${i % 2 ? ' flip' : ''}${p.visual.kind === 'deck' ? ' has-deck' : ''}`} id={`werk-${p.id}`} onMouseEnter={() => setOpen(true)}>
+      <Reveal dir="slam" className="project-visual" amount={0.25}>
+        {p.visual.kind === 'deck' ? <Visual p={p} /> : (
+          <div className="window">
+            <div className="window-bar" aria-hidden={true}><i /><i /><i /><span>{p.visual.title}</span></div>
+            <Visual p={p} />
+          </div>
+        )}
+        {p.private && <span className="sticker sticker-yellow" style={{ top: -12, right: 18, transform: 'rotate(3deg)' }}>{t.work.private}</span>}
+        {p.visual.kind !== 'deck' && <span className="sticker" style={{ bottom: -14, left: 18, transform: 'rotate(-3deg)' }}>{String(i + 1).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}</span>}
+      </Reveal>
+      <Stagger className="project-copy" gap={0.07} amount={0.3}>
+        <Item dir="pop" as="span" className="row-wrap">
+          {p.tags.map(tag => <span key={tag.nl} className="badge badge-accent">{tag[lang]}</span>)}
+        </Item>
+        <Item dir={i % 2 ? 'left' : 'right'}><h3 className="h3">{p.name}</h3></Item>
+        <Item dir={i % 2 ? 'left' : 'right'}><p className="lead" style={{ fontSize: '1.05rem', fontWeight: 700 }}>{p.tagline[lang]}</p></Item>
+        <Item><p>{p.body[lang]}</p></Item>
+        <Item as="div" className="row-wrap">
+          {p.href && <a className="btn btn-sm btn-primary" href={p.href} target="_blank" rel="noopener">{t.work.open} · {p.hrefLabel}</a>}
+          <button type="button" className="btn btn-sm details-btn" onClick={() => setOpen(o => !o)} aria-expanded={open}>{open ? t.work.close : t.work.details}</button>
+        </Item>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div key="meta" className="project-meta" initial={rm ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={rm ? undefined : { height: 0, opacity: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 30 }} style={{ overflow: 'hidden' }}>
+              <div><b>{t.work.role}</b>{p.role[lang]}</div>
+              <div><b>{t.work.stack}</b>{p.stack[lang]}</div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </Stagger>
+      {p.gallery && <div className="gallery-wrap"><Gallery /></div>}
+    </article>
   )
 }
 
@@ -117,11 +122,9 @@ export default function Work() {
           <Reveal dir="left"><h2 className="h2">{t.work.title}</h2></Reveal>
           <Reveal delay={0.1}><p className="lead">{t.work.lead}</p></Reveal>
         </div>
-        <Reveal dir="up" amount={0.15}><Cases /></Reveal>
-        <div style={{ height: 'clamp(2.5rem, 6vw, 5rem)' }} />
-        <Reveal dir="pop"><p className="kicker">{t.work.gallery}</p></Reveal>
-        <div style={{ height: '1rem' }} />
-        <Gallery />
+        <div>
+          {PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} />)}
+        </div>
         <div style={{ height: 'clamp(2rem, 5vw, 4rem)' }} />
         <Reveal dir="pop"><p className="kicker">{t.work.moreKicker}</p></Reveal>
         <div style={{ height: '1rem' }} />
