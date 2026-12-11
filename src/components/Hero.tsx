@@ -1,71 +1,82 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { useLanguage } from '../i18n/LanguageContext'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useLang } from '../i18n/LanguageContext'
+import Magnetic from './Magnetic'
+import Picture from './Picture'
+
+const LETTER = { type: 'spring', stiffness: 520, damping: 30, mass: 0.8 } as const
+
+function Mega({ word, delay }: { word: string; delay: number }) {
+  const rm = useReducedMotion()
+  return (
+    <span className="word" aria-hidden={true}>
+      {word.split('').map((ch, i) => (
+        <motion.span
+          key={i}
+          className={`ch${ch === ' ' ? ' space' : ''}`}
+          initial={rm ? false : { y: '110%', rotate: 9, opacity: 0 }}
+          animate={{ y: 0, rotate: 0, opacity: 1 }}
+          transition={{ ...LETTER, delay: delay + i * 0.045 }}
+        >
+          {ch === ' ' ? ' ' : ch}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
+const BLOCKS = ['b-ink', 'b-acc', 'b-paper', 'b-acc', 'b-ink', 'b-paper', 'b-ink', 'b-acc', 'b-ink', 'b-paper', 'b-acc', 'b-paper', 'b-ink', 'b-acc', 'b-ink']
 
 export default function Hero() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { t } = useLanguage()
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start']
+  const { t } = useLang()
+  const rm = useReducedMotion()
+  const { scrollY } = useScroll()
+  const yText = useTransform(scrollY, [0, 600], [0, rm ? 0 : -80])
+  const yPhoto = useTransform(scrollY, [0, 600], [0, rm ? 0 : 60])
+  const rot = useTransform(scrollY, [0, 600], [-6, rm ? -6 : 14])
+
+  const pop = (d: number) => ({
+    initial: rm ? false : { scale: 0, rotate: -20, opacity: 0 },
+    animate: { scale: 1, rotate: 0, opacity: 1 },
+    transition: { type: 'spring', stiffness: 480, damping: 18, delay: d },
   })
 
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
-
   return (
-    <section ref={ref} className="relative h-screen flex items-center justify-center">
-      <motion.div style={{ y, opacity }} className="relative z-10 text-center px-6 max-w-5xl">
-        {/* Minimal badge */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="mb-8"
-        >
-          <span className="text-xs tracking-[0.3em] text-gray-500 uppercase">
-            {t('hero.badge')}
-          </span>
+    <section className="hero" id="top">
+      <div className="wrap hero-grid">
+        <motion.div className="hero-copy" style={{ y: yText }}>
+          <motion.p className="kicker" {...pop(0.1)}>{t.hero.kicker}</motion.p>
+          <h1 className="mega">
+            <span className="sr-only">{t.hero.line1} {t.hero.line2}</span>
+            <Mega word={t.hero.line1} delay={0.2} />
+            <Mega word={t.hero.line2} delay={0.4} />
+          </h1>
+          <motion.p className="lead" initial={rm ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75, type: 'spring', stiffness: 200, damping: 22 }}>
+            {t.hero.lead}
+          </motion.p>
+          <motion.div className="hero-cta" initial={rm ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, type: 'spring', stiffness: 200, damping: 22 }}>
+            <Magnetic><a className="btn btn-primary btn-xl" href="#werk">{t.hero.cta1}</a></Magnetic>
+            <Magnetic><a className="btn btn-dark btn-xl" href="https://zeroplex.nl" target="_blank" rel="noopener">{t.hero.cta2}</a></Magnetic>
+          </motion.div>
         </motion.div>
 
-        {/* Name - big and bold */}
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-[clamp(3rem,12vw,10rem)] font-bold leading-[0.9] tracking-tight mb-8"
-        >
-          <span className="block text-white">Bart</span>
-          <span className="block gradient-text">Luttels</span>
-        </motion.h1>
-
-        {/* Simple tagline */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="text-lg md:text-xl text-gray-400 font-light max-w-lg mx-auto"
-        >
-          {t('hero.tagline')}
-        </motion.p>
-
-        {/* Minimal scroll hint */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.3 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-20 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-            className="w-0.5 h-16 bg-gradient-to-b from-transparent via-gray-500 to-transparent"
-          />
+        <motion.div className="hero-visual" style={{ y: yPhoto }}>
+          <div className="blocks" aria-hidden={true}>
+            {BLOCKS.map((c, i) => (
+              <motion.i key={i} className={c} initial={rm ? false : { scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 600, damping: 22, delay: 0.3 + (i % 5) * 0.06 + Math.floor(i / 5) * 0.1 }} />
+            ))}
+          </div>
+          <motion.div className="photo-frame" initial={rm ? false : { scale: 1.15, rotate: -4, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 24, delay: 0.35 }}>
+            <Picture src="bart" widths={[260, 520]} alt="Bart Luttels" eager sizes="(min-width: 900px) 420px, 80vw" width={520} height={520} />
+          </motion.div>
+          <motion.span className="sticker" style={{ top: -14, left: -18, rotate: rot }} {...pop(0.9)}>{t.hero.sticker1}</motion.span>
+          <motion.span className="sticker sticker-paper" style={{ bottom: 28, left: -26, rotate: 4 }} {...pop(1.05)}>{t.hero.sticker2}</motion.span>
+          <motion.span className="sticker sticker-yellow" style={{ top: '38%', right: -22, rotate: 90 }} {...pop(1.2)}>{t.hero.sticker3}</motion.span>
         </motion.div>
-      </motion.div>
-
-      {/* Subtle gradient orb */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-gradient-radial from-cyber-purple/10 via-transparent to-transparent blur-3xl pointer-events-none" />
+      </div>
+      <div className="scroll-hint" aria-hidden={true}>
+        <motion.i animate={rm ? undefined : { y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.2, ease: 'easeInOut' }} />
+        {t.hero.scroll}
+      </div>
     </section>
   )
 }
