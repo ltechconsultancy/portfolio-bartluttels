@@ -36,8 +36,8 @@ export const EXPERIENCE: Xp[] = [
     role: { nl: 'Eigenaar · AI-consultant en AI-native builder', en: 'Owner · AI consultant and AI-native builder' },
     when: { nl: 'jul 2023 · heden', en: 'Jul 2023 · present' },
     body: {
-      nl: 'Klanten in industrie, agri, engineering en recreatie: van AI-scan en strategie tot werkende productie. Bouwt complete AI-applicaties met AI-coding agents, inclusief CI/CD en eigen hosting. n8n-automatisering sinds 2024.',
-      en: 'Clients in industry, agriculture, engineering and leisure: from AI scan and strategy to working production. Builds complete AI applications with AI coding agents, including CI/CD and self-hosted deploys. n8n automation since 2024.',
+      nl: 'Klanten in industrie, agri, engineering en recreatie: van AI-scan en strategie tot werkende productie. Bouwt complete AI-applicaties met AI-coding agents, inclusief CI/CD en eigen hosting.',
+      en: 'Clients in industry, agriculture, engineering and leisure: from AI scan and strategy to working production. Builds complete AI applications with AI coding agents, including CI/CD and self-hosted deploys.',
     },
   },
   {
