@@ -45,6 +45,9 @@ const nl = {
     private: 'Achter login',
     gallery: 'Recente posts voor BBB Limburg en BBB Peel en Maas',
     moreKicker: 'Ook gebouwd',
+    prev: 'Vorige case',
+    next: 'Volgende case',
+    swipe: 'Swipe of gebruik de pijlen',
   },
   experience: {
     kicker: 'Ervaring',
@@ -123,6 +126,9 @@ const en: Text = {
     private: 'Behind login',
     gallery: 'Recent posts for BBB Limburg and BBB Peel en Maas',
     moreKicker: 'Also built',
+    prev: 'Previous case',
+    next: 'Next case',
+    swipe: 'Swipe or use the arrows',
   },
   experience: {
     kicker: 'Experience',
