@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useLang } from '../i18n/LanguageContext'
-import { PROJECTS, GALLERY, MORE, Project } from '../data/projects'
+import { PROJECTS, GALLERY, Project } from '../data/projects'
 import Reveal, { Stagger, Item } from './Reveal'
 import Picture from './Picture'
 import Ticker from './Ticker'
@@ -112,7 +112,7 @@ function Card({ p, i }: { p: Project; i: number }) {
 }
 
 export default function Work() {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   return (
     <section className="section" id="werk" style={{ paddingTop: 0 }}>
       <Ticker items={t.ticker2} ink reverse />
@@ -125,17 +125,6 @@ export default function Work() {
         <div>
           {PROJECTS.map((p, i) => <Card key={p.id} p={p} i={i} />)}
         </div>
-        <div style={{ height: 'clamp(2rem, 5vw, 4rem)' }} />
-        <Reveal dir="pop"><p className="kicker">{t.work.moreKicker}</p></Reveal>
-        <div style={{ height: '1rem' }} />
-        <Stagger className="more-list" gap={0.1}>
-          {MORE.map(m => {
-            const inner = <><b>{m.name}</b><span>{m.d[lang]}</span><small>{m.label}</small></>
-            return m.href
-              ? <Item key={m.name} dir="up" as="div"><a className="more-item" href={m.href} target="_blank" rel="noopener" style={{ height: '100%' }}>{inner}</a></Item>
-              : <Item key={m.name} dir="up" as="div" className="more-item">{inner}</Item>
-          })}
-        </Stagger>
       </div>
     </section>
   )

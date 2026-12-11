@@ -82,6 +82,21 @@ export const PROJECTS: Project[] = [
     visual: { kind: 'layers', title: 'prompt-guard · detectie' },
   },
   {
+    id: 'dohmen',
+    name: 'Dohmen Pompverhuur & Jos Dohmen Bouw',
+    tagline: { nl: 'Twee bedrijfssites van WordPress naar snel en cookieloos', en: 'Two business sites from WordPress to fast and cookieless' },
+    body: {
+      nl: 'Twee bouwbedrijven uit Reuver, één aanpak. De oude WordPress-sites zijn vervangen door snelle statische sites zonder cookies, met dezelfde URL\'s zodat de vindbaarheid bleef. Dohmen Pompverhuur kreeg een eigen pagina per plaats in het werkgebied (37 locatiepagina\'s), Jos Dohmen een strakke one-pager. Contactformulier zonder cookies, mail via de eigen mailbox.',
+      en: 'Two construction companies from Reuver, one approach. The old WordPress sites were replaced by fast static sites without cookies, keeping the same URLs so search rankings stayed. Dohmen Pompverhuur got its own page per town in the service area (37 location pages), Jos Dohmen a clean one-pager. Cookieless contact form, mail through their own mailbox.',
+    },
+    role: { nl: 'Ontwerp, bouw, migratie en hosting', en: 'Design, build, migration and hosting' },
+    stack: { nl: 'Statische sites, locatiepagina\'s voor SEO, redirects van de oude WordPress-URL\'s, contactformulier zonder cookies', en: 'Static sites, location pages for SEO, redirects from the old WordPress URLs, cookieless contact form' },
+    tags: [{ nl: 'Website', en: 'Website' }, { nl: 'WordPress-migratie', en: 'WordPress migration' }, { nl: 'Lokale SEO', en: 'Local SEO' }],
+    href: 'https://dohmen-pompverhuur.nl',
+    hrefLabel: 'dohmen-pompverhuur.nl',
+    visual: { kind: 'image', src: 'dohmen', widths: [720, 1440], alt: { nl: 'Homepages van dohmen-pompverhuur.nl en josdohmen-bouw.nl', en: 'Homepages of dohmen-pompverhuur.nl and josdohmen-bouw.nl' }, title: 'dohmen-pompverhuur.nl · josdohmen-bouw.nl' },
+  },
+  {
     id: 'bbb',
     name: 'BBB Limburg',
     tagline: { nl: 'Campagnesite, social posts en nieuwsitems', en: 'Campaign site, social posts and news items' },
@@ -110,6 +125,3 @@ export const GALLERY = [
   { src: 'post-pem', cap: 'Begroting 2027' },
 ]
 
-export const MORE: { name: string; d: L; href?: string; label: string }[] = [
-  { name: 'Dohmen Pompverhuur / Jos Dohmen Bouw', d: { nl: 'Twee cookieloze bedrijfssites ter vervanging van WordPress.', en: 'Two cookieless business sites replacing WordPress.' }, href: 'https://dohmen-pompverhuur.nl', label: 'dohmen-pompverhuur.nl' },
-]
