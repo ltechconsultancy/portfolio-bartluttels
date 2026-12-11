@@ -8,8 +8,8 @@ export const EXPERIENCE: Xp[] = [
     role: { nl: 'Principal AI Engineer', en: 'Principal AI Engineer' },
     when: { nl: 'dec 2026 · heden', en: 'Dec 2026 · present' },
     body: {
-      nl: 'Fulltime bij de AI-divisie van ZeroPlex.',
-      en: 'Full-time in the AI division of ZeroPlex.',
+      nl: 'Ik leid de AI-projecten van AI-scan tot implementatie.',
+      en: 'I lead the AI projects from AI scan to implementation.',
     },
     accent: true,
   },
