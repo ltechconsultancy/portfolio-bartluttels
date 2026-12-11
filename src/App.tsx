@@ -1,51 +1,53 @@
-import { useEffect } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
+import { LanguageProvider, useLang } from './i18n/LanguageContext'
+import Nav from './components/Nav'
 import Hero from './components/Hero'
-import About from './components/About'
+import Ticker from './components/Ticker'
+import Approach from './components/Approach'
+import Work from './components/Work'
 import Experience from './components/Experience'
-import Skills from './components/Skills'
-import Connect from './components/Connect'
-import Navigation from './components/Navigation'
-import CustomCursor from './components/CustomCursor'
+import Cta from './components/Cta'
+import Contact from './components/Contact'
 
-function App() {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  })
-
-  useEffect(() => {
-    document.body.style.cursor = 'none'
-  }, [])
-
+function Footer() {
+  const { t } = useLang()
   return (
-    <div className="relative">
-      <CustomCursor />
-      <div className="noise" />
-
-      {/* Minimal progress indicator */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-px bg-white/20 z-50 origin-left"
-        style={{ scaleX }}
-      />
-
-      <Navigation />
-
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Skills />
-        <Connect />
-      </main>
-
-      <footer className="py-12 text-center text-gray-600 text-xs tracking-wider">
-        <p>&copy; {new Date().getFullYear()} Bart Luttels</p>
-      </footer>
-    </div>
+    <footer className="footer">
+      <div className="wrap">
+        <span>© {new Date().getFullYear()} {t.footer.rights}</span>
+        <span>{t.footer.cookies}</span>
+        <span>{t.footer.built}</span>
+      </div>
+    </footer>
   )
 }
 
-export default App
+function Page() {
+  const { t } = useLang()
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
+  return (
+    <>
+      <motion.div className="progress" style={{ scaleX }} aria-hidden={true} />
+      <Nav />
+      <main>
+        <Hero />
+        <Ticker items={t.ticker} />
+        <Work />
+        <Approach />
+        <Experience />
+        <Cta />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <Page />
+    </LanguageProvider>
+  )
+}
