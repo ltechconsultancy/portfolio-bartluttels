@@ -11,7 +11,6 @@ export default function Nav() {
         <a className="brand" href="#top" aria-label="Bart Luttels, naar boven"><i className="sq" />Bart Luttels</a>
         <nav className="nav-links" aria-label="Menu">
           <a href="#werk">{t.nav.work}</a>
-          <a href="#werkwijze">{t.nav.approach}</a>
           <a href="#ervaring">{t.nav.experience}</a>
           <a href="#zeroplex">{t.nav.zeroplex}</a>
           <a href="#contact">{t.nav.contact}</a>

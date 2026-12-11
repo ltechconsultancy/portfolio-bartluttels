@@ -3,7 +3,6 @@ import { LanguageProvider, useLang } from './i18n/LanguageContext'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Ticker from './components/Ticker'
-import Approach from './components/Approach'
 import Work from './components/Work'
 import Experience from './components/Experience'
 import Cta from './components/Cta'
@@ -34,7 +33,6 @@ function Page() {
         <Hero />
         <Ticker items={t.ticker} />
         <Work />
-        <Approach />
         <Experience />
         <Cta />
         <Contact />
