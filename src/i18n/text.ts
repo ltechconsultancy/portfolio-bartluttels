@@ -16,7 +16,7 @@ const nl = {
     scroll: 'Scroll',
   },
   ticker: ['Claude Code', 'Cursor', 'OpenAI Codex', 'GitHub Copilot', 'n8n', 'Anthropic', 'Azure AI', 'Google Vertex AI', 'MCP', 'Open WebUI', 'Langdock', 'Docker', 'Coolify', 'GitHub Actions', 'PostgreSQL', 'Power BI'],
-  ticker2: ['ZeroPlex', 'LTech Consultancy', 'Hotraco Group', 'Speria', 'BBB Limburg', 'BBB Peel en Maas', "Camping 't Eyveld", 'Draaksteken Beesel', 'Bakkers | Hommen', 'VDL Konings'],
+  ticker2: ['ZeroPlex', 'LTech Consultancy', 'BBB Limburg', 'BBB Peel en Maas', "Camping 't Eyveld", 'Draaksteken Beesel', 'Bakkers | Hommen', 'VDL Konings'],
   approach: {
     kicker: 'Werkwijze',
     title: 'Ik schrijf geen code. Ik bouw.',
@@ -29,7 +29,6 @@ const nl = {
     stats: [
       { n: 12, suffix: '', l: 'AI-projecten tegelijk als projectleider' },
       { n: 3, suffix: '', l: 'cloud-AI-providers in productie' },
-      { n: 25, suffix: '+', l: 'developers op een veilige Copilot-omgeving' },
       { n: 4, suffix: '', l: 'jaar bouwen met generatieve AI' },
     ],
     toolsKicker: 'Werkt dagelijks met',
@@ -37,7 +36,7 @@ const nl = {
   work: {
     kicker: 'Werk',
     title: 'Gebouwd, live en in gebruik.',
-    lead: 'Acht projecten die laten zien wat AI-native bouwen oplevert: van een cookieloze campingsite tot een beveiligingsframework.',
+    lead: 'Vijf projecten die laten zien wat AI-native bouwen oplevert: van een cookieloze campingsite tot een beveiligingsframework.',
     role: 'Rol',
     stack: 'In gewone woorden',
     open: 'Bekijk live',
@@ -108,7 +107,6 @@ const en: Text = {
     stats: [
       { n: 12, suffix: '', l: 'AI projects at once as project lead' },
       { n: 3, suffix: '', l: 'cloud AI providers in production' },
-      { n: 25, suffix: '+', l: 'developers on a secure Copilot setup' },
       { n: 4, suffix: '', l: 'years of building with generative AI' },
     ],
     toolsKicker: 'Daily tools',
@@ -116,7 +114,7 @@ const en: Text = {
   work: {
     kicker: 'Work',
     title: 'Built, live and in use.',
-    lead: 'Eight projects that show what AI-native building delivers: from a cookieless campsite website to a security framework.',
+    lead: 'Five projects that show what AI-native building delivers: from a cookieless campsite website to a security framework.',
     role: 'Role',
     stack: 'In plain words',
     open: 'View live',

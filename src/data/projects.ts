@@ -66,50 +66,6 @@ export const PROJECTS: Project[] = [
     visual: { kind: 'layers', title: 'prompt-guard · detectie' },
   },
   {
-    id: 'copilot',
-    name: 'GitHub Copilot bij Hotraco Group / Speria',
-    tagline: { nl: 'Veilige uitrol voor 25+ developers', en: 'Secure rollout for 25+ developers' },
-    body: {
-      nl: 'Copilot uitgerold bij 25+ developers in een veilige sandbox: Linux, dev containers en een audit log, met koppelingen naar Jira, Confluence en Bitbucket. Beveiliging in vier lagen met hooks, en 57 pull requests in de configuratie-repo.',
-      en: 'Copilot rolled out to 25+ developers in a secure sandbox: Linux, dev containers and an audit log, with connections to Jira, Confluence and Bitbucket. Four security layers with hooks, and 57 pull requests in the configuration repo.',
-    },
-    role: { nl: 'Ontwerp beveiliging, configuratie en begeleiding', en: 'Security design, configuration and coaching' },
-    stack: { nl: 'Dev containers, hooks die gevaarlijke acties blokkeren, MCP-koppelingen, audit log', en: 'Dev containers, hooks that block dangerous actions, MCP connections, audit log' },
-    tags: [{ nl: 'AI-coding agents', en: 'AI coding agents' }, { nl: 'Security', en: 'Security' }, { nl: 'DevOps', en: 'DevOps' }],
-    private: true,
-    visual: { kind: 'term', title: 'copilot · sandbox' },
-  },
-  {
-    id: 'coti',
-    name: 'COTI Translate',
-    tagline: { nl: 'AI-vertaalsysteem voor technische handleidingen', en: 'AI translation system for technical manuals' },
-    body: {
-      nl: 'Vertaalt technische handleidingen (COSIMA XML) voor Hotraco met AI en een translation memory op zinsniveau: eerder goedgekeurde zinnen worden hergebruikt, nieuwe zinnen vertaald en gecontroleerd. Vertalers werken in een Trados-achtige omgeving.',
-      en: 'Translates technical manuals (COSIMA XML) for Hotraco with AI and a sentence-level translation memory: previously approved sentences are reused, new ones translated and checked. Translators work in a Trados-like environment.',
-    },
-    role: { nl: 'Ontwerp en bouw', en: 'Design and build' },
-    stack: { nl: 'Webapp, translation memory, TMX-import, koppeling met meerdere AI-modellen', en: 'Web app, translation memory, TMX import, connection to several AI models' },
-    tags: [{ nl: 'AI-toepassing', en: 'AI application' }, { nl: 'Vertalen', en: 'Translation' }, { nl: 'XML', en: 'XML' }],
-    private: true,
-    visual: { kind: 'rows', title: 'coti · translation memory' },
-  },
-  {
-    id: 'cad',
-    name: 'CAD Studio',
-    tagline: { nl: 'Parametrisch 3D en BIM in de browser', en: 'Parametric 3D and BIM in the browser' },
-    body: {
-      nl: 'Eigen CAD-omgeving waarin modellen als parametrische beschrijving leven: wanden, daken, installaties, berekeningen en tekeningen. AI werkt als ontwerppartner: beschrijf wat je wilt en het model past zich aan, inclusief indicatieve bouwfysica en kosten.',
-      en: 'Own CAD environment where models live as a parametric description: walls, roofs, installations, calculations and drawings. AI acts as a design partner: describe what you want and the model adapts, including indicative building physics and costs.',
-    },
-    role: { nl: 'Ontwerp en bouw', en: 'Design and build' },
-    stack: { nl: '3D in de browser, BIM-export (IFC), tekeningen, indicatieve berekeningen, AI-koppeling via MCP', en: '3D in the browser, BIM export (IFC), drawings, indicative calculations, AI connection via MCP' },
-    tags: [{ nl: '3D / BIM', en: '3D / BIM' }, { nl: 'AI als ontwerppartner', en: 'AI as design partner' }],
-    href: 'https://cad.bartluttels.nl',
-    hrefLabel: 'cad.bartluttels.nl',
-    private: true,
-    visual: { kind: 'image', src: 'cad', widths: [720, 1440], alt: { nl: 'Render van een zorgwoning in CAD Studio', en: 'Render of a care home in CAD Studio' }, title: 'cad.bartluttels.nl · zorgwoning' },
-  },
-  {
     id: 'studio',
     name: 'Studio',
     tagline: { nl: 'Eigen AI-mediastudio met social-planning', en: 'Own AI media studio with social scheduling' },
@@ -154,7 +110,5 @@ export const GALLERY = [
 ]
 
 export const MORE: { name: string; d: L; href?: string; label: string }[] = [
-  { name: 'Escape Night', d: { nl: 'Escape rooms die je met een groep op je eigen telefoon speelt, met AI-beeld en -stem.', en: 'Escape rooms you play with a group on your own phone, with AI images and voice.' }, href: 'https://escape.bartluttels.nl', label: 'escape.bartluttels.nl' },
-  { name: 'CVE Watch', d: { nl: 'Monitor die kwetsbaarheden in eigen apps vindt, beoordeelt en meldt.', en: 'Monitor that finds, assesses and reports vulnerabilities in my own apps.' }, label: 'monitor.bartluttels.nl · login' },
   { name: 'Dohmen Pompverhuur / Jos Dohmen Bouw', d: { nl: 'Twee cookieloze bedrijfssites ter vervanging van WordPress.', en: 'Two cookieless business sites replacing WordPress.' }, href: 'https://dohmen-pompverhuur.nl', label: 'dohmen-pompverhuur.nl' },
 ]

@@ -340,8 +340,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .step .num { font-family: var(--mono); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; }
 .step.on { background: var(--accent); color: var(--accent-ink); }
 .step.on .num { -webkit-text-stroke: 2px #0a0a0a; color: transparent; }
-.stats { display: grid; gap: 0; border: var(--bw) solid var(--line); background: var(--line); grid-template-columns: repeat(2, 1fr); gap: var(--bw); box-shadow: var(--sh-lg) var(--sh-lg) 0 var(--shadow); }
-@media (min-width: 800px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stats { display: grid; gap: 0; border: var(--bw) solid var(--line); background: var(--line); grid-template-columns: 1fr; gap: var(--bw); box-shadow: var(--sh-lg) var(--sh-lg) 0 var(--shadow); }
+@media (min-width: 700px) { .stats { grid-template-columns: repeat(3, 1fr); } }
 .stat { background: var(--paper); padding: 1.2rem 1rem; display: grid; gap: .3rem; }
 .stat b { font-family: var(--mono); font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
 .stat span { font-size: .85rem; color: var(--muted); }

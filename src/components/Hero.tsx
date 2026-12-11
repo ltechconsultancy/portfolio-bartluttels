@@ -70,7 +70,7 @@ export default function Hero() {
           </motion.div>
           <motion.span className="sticker" style={{ top: -14, left: -18, rotate: rot }} {...pop(0.9)}>{t.hero.sticker1}</motion.span>
           <motion.span className="sticker sticker-paper" style={{ bottom: 28, left: -26, rotate: 4 }} {...pop(1.05)}>{t.hero.sticker2}</motion.span>
-          <motion.span className="sticker sticker-yellow" style={{ top: '38%', right: -22, rotate: 90 }} {...pop(1.2)}>{t.hero.sticker3}</motion.span>
+          <motion.span className="sticker sticker-yellow" style={{ bottom: -18, right: -14, rotate: -4 }} {...pop(1.2)}>{t.hero.sticker3}</motion.span>
         </motion.div>
       </div>
       <div className="scroll-hint" aria-hidden={true}>
