@@ -36,7 +36,7 @@ const nl = {
   work: {
     kicker: 'Werk',
     title: 'Gebouwd, live en in gebruik.',
-    lead: 'Vijf projecten die laten zien wat AI-native bouwen oplevert: van een cookieloze campingsite tot een beveiligingsframework.',
+    lead: 'Zes projecten die laten zien wat AI-native bouwen oplevert: van een cookieloze campingsite tot een beveiligingsframework.',
     role: 'Rol',
     stack: 'In gewone woorden',
     open: 'Bekijk live',
@@ -117,7 +117,7 @@ const en: Text = {
   work: {
     kicker: 'Work',
     title: 'Built, live and in use.',
-    lead: 'Five projects that show what AI-native building delivers: from a cookieless campsite website to a security framework.',
+    lead: 'Six projects that show what AI-native building delivers: from a cookieless campsite website to a security framework.',
     role: 'Role',
     stack: 'In plain words',
     open: 'View live',
