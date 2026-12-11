@@ -475,3 +475,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact-icon:active { transform: translate(var(--sh), var(--sh)); box-shadow: 0 0 0 var(--shadow); }
 .contact-icon .icon-svg { width: 48px; height: 48px; }
 .contact-icon .icon-img { width: 48px; height: 48px; object-fit: contain; }
+
+.mock-pg { background: #0a0a0a; color: #fafafa; padding: clamp(.9rem, 2.4vw, 1.6rem); align-content: center; gap: clamp(.8rem, 2vw, 1.3rem); }
+.pg-prompt { border: var(--bw) solid #fafafa; background: #141414; padding: .8rem 1rem; box-shadow: 6px 6px 0 var(--accent); }
+.pg-who { display: inline-block; font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; background: #fafafa; color: #0a0a0a; padding: .15rem .45rem; margin-bottom: .5rem; }
+.pg-prompt p { margin: 0; font-family: var(--sans, inherit); font-size: clamp(.78rem, 1.6vw, 1.05rem); line-height: 1.45; }
+.pg-prompt mark { background: var(--red); color: #fff; padding: 0 .2em; text-decoration: line-through; text-decoration-thickness: 2px; }
+.pg-chain { display: flex; flex-wrap: wrap; gap: .45rem; margin-right: 18%; }
+.pg-chip { border: 2px solid #fafafa; padding: .3rem .55rem; font-size: clamp(.55rem, 1.1vw, .7rem); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.pg-chip.hit { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+.pg-stamp { position: absolute; right: 5%; top: 30%; border: 5px solid var(--accent); color: var(--accent); padding: .3rem .8rem; font-size: clamp(1.2rem, 3.6vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; text-transform: uppercase; background: rgba(10,10,10,.85); pointer-events: none; }
