@@ -468,3 +468,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 5px; background: var(--accent); transform-origin: left; z-index: 50; border-bottom: 2px solid var(--line); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.contact-icons { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.contact-icon { display: grid; place-items: center; width: 96px; height: 96px; border: var(--bw) solid var(--line); background: var(--paper); color: var(--ink); box-shadow: var(--sh-lg) var(--sh-lg) 0 var(--shadow); transition: transform .12s, box-shadow .12s, background .12s; }
+.contact-icon:hover { background: var(--accent); color: #0a0a0a; transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--shadow); }
+.contact-icon:active { transform: translate(var(--sh), var(--sh)); box-shadow: 0 0 0 var(--shadow); }
+.contact-icon .icon-svg { width: 48px; height: 48px; }
+.contact-icon .icon-img { width: 48px; height: 48px; object-fit: contain; }
