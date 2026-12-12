@@ -116,7 +116,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --------------------------------------------------------------- layout */
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: clamp(64px, 10vw, 128px) 0; position: relative; }
+.section { padding: clamp(48px, 7vw, 88px) 0; position: relative; }
+.section + .section { padding-top: 0; }
 .section-head { display: grid; gap: 1rem; margin-bottom: clamp(32px, 5vw, 64px); }
 .grid-2 { display: grid; gap: clamp(1.5rem, 4vw, 3rem); }
 @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
@@ -350,6 +351,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* -------------------------------------------------------------- projects */
 .project { display: grid; gap: clamp(1.2rem, 3vw, 2.4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem) 0; border-top: var(--bw) solid var(--line); }
 .project:first-child { border-top: 0; }
+.project:last-child { padding-bottom: 0; }
 @media (min-width: 960px) {
   .project { grid-template-columns: 7fr 5fr; }
   .project.flip .project-visual { order: 2; }
