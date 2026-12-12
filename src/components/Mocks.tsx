@@ -28,16 +28,12 @@ export function LayersMock({ en }: { en?: boolean }) {
       </div>
       <div className="pg-chain">
         {L.map((l, i) => (
-          <motion.span key={l} className={`pg-chip${i === 1 ? ' hit' : ''}`}
-            initial={rm ? false : { y: 14, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}
-            transition={{ type: 'spring', stiffness: 500, damping: 26, delay: 0.15 + i * 0.08 }}>
-            {l}
-          </motion.span>
+          <span key={l} className={`pg-chip${i === 1 ? ' hit' : ''}`}>{l}</span>
         ))}
       </div>
       <motion.div className="pg-stamp"
-        initial={rm ? false : { scale: 2.4, rotate: -24, opacity: 0 }} whileInView={{ scale: 1, rotate: -8, opacity: 1 }} viewport={{ once: true }}
-        transition={{ type: 'spring', stiffness: 420, damping: 16, delay: 0.7 }}>
+        initial={rm ? false : { scale: 2.4, rotate: -24, opacity: 0 }} whileInView={{ scale: 1, rotate: -8, opacity: 1 }} viewport={{ once: true, margin: '0px 0px 35% 0px' }}
+        transition={{ type: 'spring', stiffness: 420, damping: 16, delay: 0.1 }}>
         {en ? 'Blocked' : 'Geblokkeerd'}
       </motion.div>
     </div>
