@@ -69,6 +69,21 @@ export const PROJECTS: Project[] = [
     visual: { kind: 'tiles', title: 'studio · beeld · video · stem' },
   },
   {
+    id: 'firn',
+    name: 'Firn',
+    tagline: { nl: 'Ski-app voor het Zillertal, zonder account', en: 'Ski app for the Zillertal, no account needed' },
+    body: {
+      nl: 'Android-app met de pisten en liften van het hele Zillertal, ook zonder internet. Neemt je dag vanzelf op, speelt elke afdaling terug in 3D, wijst de weg over pisten en liften en toont sneeuw, weer en lawinebericht. Je sporen blijven op je telefoon. Gratis te downloaden en de code staat op GitHub, voor niet-commercieel gebruik.',
+      en: 'Android app with the pistes and lifts of the whole Zillertal, also offline. Records your day by itself, replays every run in 3D, guides you over pistes and lifts and shows snow, weather and the avalanche bulletin. Your tracks stay on your phone. Free to download with the code on GitHub, for noncommercial use.',
+    },
+    role: { nl: 'Idee, ontwerp en bouw', en: 'Idea, design and build' },
+    stack: { nl: 'Native Android met een eigen kaart, open data van OpenStreetMap, GeoSphere Austria en LiftRadar', en: 'Native Android with its own map, open data from OpenStreetMap, GeoSphere Austria and LiftRadar' },
+    tags: [{ nl: 'Android-app', en: 'Android app' }, { nl: 'Kaarten + 3D', en: 'Maps + 3D' }, { nl: 'Open data', en: 'Open data' }],
+    href: 'https://github.com/ltechconsultancy/firn',
+    hrefLabel: 'GitHub',
+    visual: { kind: 'image', src: 'firn', widths: [720, 1440], alt: { nl: 'Firn: navigatie, terugkijken in 3D en de sneeuwkaart', en: 'Firn: navigation, 3D replay and the snow map' }, title: 'firn · zillertal' },
+  },
+  {
     id: 'promptguard',
     name: 'Prompt Guard',
     tagline: { nl: 'Framework tegen prompt injection', en: 'Framework against prompt injection' },
