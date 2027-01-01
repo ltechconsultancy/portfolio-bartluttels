@@ -16,6 +16,7 @@ export interface Project {
   tags: L[]
   href?: string
   hrefLabel?: string
+  second?: { href: string; label: L }
   private?: boolean
   visual: Visual
   gallery?: boolean
@@ -82,6 +83,22 @@ export const PROJECTS: Project[] = [
     href: 'https://github.com/ltechconsultancy/firn',
     hrefLabel: 'GitHub',
     visual: { kind: 'image', src: 'firn', widths: [720, 1440], alt: { nl: 'Firn: navigatie, terugkijken in 3D en de sneeuwkaart', en: 'Firn: navigation, 3D replay and the snow map' }, title: 'firn · zillertal' },
+  },
+  {
+    id: 'bacchus-tv',
+    name: 'Bacchus TV',
+    tagline: { nl: 'Website met camerafilter voor de Bacchusklup', en: 'Website with camera filter for the Bacchusklup' },
+    body: {
+      nl: 'Site voor de carnavalsklup uit Beesel, met de afleveringen van Bacchus TV en de merchandise. Met het camerafilter pas je het hoedje, de sjaal, het tasje, de pin en de aansteker live op jezelf, samen met je vrienden. Dat werkt in de browser, zonder app, en je camerabeeld blijft op je telefoon. Hetzelfde pakket staat ook als filter in Snapchat.',
+      en: 'Site for the carnival club from Beesel, with the Bacchus TV episodes and the merchandise. The camera filter lets you try on the hat, scarf, bag, pin and lighter live, together with your friends. It works in the browser, no app needed, and your camera image stays on your phone. The same set is also available as a filter in Snapchat.',
+    },
+    role: { nl: 'Idee, ontwerp en bouw', en: 'Idea, design and build' },
+    stack: { nl: 'Gezichts-, houding- en handherkenning die op de telefoon zelf draait, video\'s en merchandise op één site, filters in Snapchat', en: 'Face, pose and hand tracking that runs on the phone itself, videos and merchandise on one site, filters in Snapchat' },
+    tags: [{ nl: 'Website', en: 'Website' }, { nl: 'Camerafilter', en: 'Camera filter' }, { nl: 'Snapchat', en: 'Snapchat' }],
+    href: 'https://bacchustv.bartluttels.nl',
+    hrefLabel: 'bacchustv.bartluttels.nl',
+    second: { href: 'https://www.snapchat.com/lens/f66e3bd394ab42b7bacfab91e79b0aa7', label: { nl: 'Snapchat-filter', en: 'Snapchat filter' } },
+    visual: { kind: 'image', src: 'bacchus-tv', widths: [720, 1440], alt: { nl: 'Bacchus TV: homepage, het Snapchat-filter met hoedje en sjaal, en de merchandise', en: 'Bacchus TV: homepage, the Snapchat filter with hat and scarf, and the merchandise' }, title: 'bacchus tv · beesel' },
   },
   {
     id: 'promptguard',
