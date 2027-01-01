@@ -95,6 +95,7 @@ function Card({ p, i }: { p: Project; i: number }) {
         <Item><p>{p.body[lang]}</p></Item>
         <Item as="div" className="row-wrap">
           {p.href && <a className="btn btn-sm btn-primary" href={p.href} target="_blank" rel="noopener">{t.work.open} · {p.hrefLabel}</a>}
+          {p.second && <a className="btn btn-sm" href={p.second.href} target="_blank" rel="noopener">{p.second.label[lang]}</a>}
           <button type="button" className="btn btn-sm details-btn" onClick={() => setOpen(o => !o)} aria-expanded={open}>{open ? t.work.close : t.work.details}</button>
         </Item>
         <AnimatePresence initial={false}>
